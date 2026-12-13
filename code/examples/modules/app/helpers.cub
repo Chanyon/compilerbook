@@ -1,0 +1,5 @@
+module app;
+
+pub func twice(n: int): int {
+    return n + n;
+}

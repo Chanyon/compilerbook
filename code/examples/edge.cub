@@ -1,0 +1,83 @@
+var counter: int = init_counter();
+
+func init_counter(): int {
+    return 3;
+}
+
+func set(p: ptr, v: int): int {
+    *p = v;
+    return 0;
+}
+
+func sign(n: int): int {
+    if n < 0 {
+        return -1;
+    } else if n == 0 {
+        return 0;
+    } else {
+        return 1;
+    }
+}
+
+func main(): int {
+    print_str("counter = ");
+    print_int(counter);
+    println();
+
+    var x: int = 1;
+    {
+        var x: int = 2;
+        print_str("inner = ");
+        print_int(x);
+        println();
+    }
+    print_str("outer = ");
+    print_int(x);
+    println();
+
+    print_str("neg = ");
+    print_int(-12345);
+    println();
+    print_str("div = ");
+    print_int(-7 / 2);
+    println();
+    print_str("mod = ");
+    print_int(-7 % 2);
+    println();
+
+    print_str("sign(-9) = ");
+    print_int(sign(-9));
+    println();
+
+    var a: ptr = alloc(4);
+    set(a, 11);
+    set(a + 1, 22);
+    set(1 + a + 1, 33);
+    print_int(a[0]);
+    print_str(",");
+    print_int(a[1]);
+    print_str(",");
+    print_int(a[2]);
+    println();
+
+    var q: ptr = &a[2];
+    print_str("q = ");
+    print_int(*q);
+    println();
+    *q = 99;
+    print_str("a[2] = ");
+    print_int(a[2]);
+    println();
+
+    var n: int = 0;
+    while true {
+        n = n + 1;
+        if n == 5 {
+            break;
+        }
+    }
+    print_str("n = ");
+    print_int(n);
+    println();
+    return 0;
+}

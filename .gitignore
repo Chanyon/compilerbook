@@ -1,0 +1,12 @@
+# Build outputs
+code/cub
+code/cub.exe
+code/*.elf
+code/build/
+code/*.o
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.exe

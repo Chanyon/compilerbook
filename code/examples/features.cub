@@ -1,0 +1,53 @@
+var g: int = 7;
+var p: ptr = null;
+
+func add(a: int, b: int): int {
+    return a + b;
+}
+
+func main(): int {
+    var i: int = 0;
+    var sum: int = 0;
+    while i < 10 {
+        i = i + 1;
+        if i % 2 == 0 {
+            continue;
+        }
+        sum = sum + i;
+    }
+    print_str("sum = ");
+    print_int(sum);
+    println();
+
+    print_str("logic = ");
+    print_bool(sum > 20 && g == 7);
+    println();
+
+    var x: int = 42;
+    var q: ptr = &x;
+    print_int(*q);
+    println();
+    *q = *q + 1;
+    print_int(x);
+    println();
+
+    var arr: ptr = alloc(5);
+    var j: int = 0;
+    while j < 5 {
+        arr[j] = j * j;
+        j = j + 1;
+    }
+    print_str("arr[3] = ");
+    print_int(arr[3]);
+    println();
+
+    p = arr;
+    print_str("p[4] = ");
+    print_int(p[4]);
+    println();
+
+    print_str("add = ");
+    print_int(add(g, 35));
+    println();
+    return 0;
+}

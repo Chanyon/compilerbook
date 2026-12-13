@@ -1,0 +1,12 @@
+module greet;
+
+import mathx;
+
+pub var tag: int = 7;
+
+pub func banner(n: int): int {
+    print_str("banner: ");
+    print_int(mathx.square(n));
+    println();
+    return 0;
+}

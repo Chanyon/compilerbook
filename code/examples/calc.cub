@@ -1,0 +1,9 @@
+func main(): int {
+    print_int(1 + 2 * 3);
+    println();
+    print_int((1 + 2) * 3);
+    println();
+    print_int(-5 + 2);
+    println();
+    return 0;
+}

@@ -1,0 +1,17 @@
+func main(): int {
+    var p: ptr = alloc(1);
+    if p == null {
+        print_str("bad: p is null\n");
+    } else {
+        print_str("ok: p is not null\n");
+    }
+    *p = 5;
+    print_str("value = ");
+    print_int(*p);
+    println();
+    var q: ptr = null;
+    if q == null {
+        print_str("q is null\n");
+    }
+    return 0;
+}

@@ -1,0 +1,16 @@
+module mathx;
+
+pub var calls: int = 0;
+
+pub func add(a: int, b: int): int {
+    calls = calls + 1;
+    return a + b;
+}
+
+pub func square(x: int): int {
+    return x * x;
+}
+
+func secret(): int {
+    return 99;
+}

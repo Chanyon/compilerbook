@@ -1,0 +1,30 @@
+module app;
+
+import greet;
+import mathx;
+
+func main(): int {
+    print_str("add = ");
+    print_int(mathx.add(2, 3));
+    println();
+
+    print_str("calls = ");
+    print_int(mathx.calls);
+    println();
+
+    greet.banner(4);
+
+    mathx.calls = mathx.calls + 1;
+    print_str("calls = ");
+    print_int(mathx.calls);
+    println();
+
+    print_str("tag = ");
+    print_int(greet.tag);
+    println();
+
+    print_str("twice = ");
+    print_int(twice(21));
+    println();
+    return 0;
+}
