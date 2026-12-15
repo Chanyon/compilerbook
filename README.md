@@ -20,6 +20,9 @@ go build -o cub ./cmd/cub
 ./cub vm    examples/fib.cub
 ./cub bc    examples/fib.cub
 ./cub build examples/fib.cub -o fib.elf
+./cub asm   examples/fib.cub
+./cub regbuild examples/fib.cub -o fib-reg.elf
+./cub regbuild examples/fib.cub -o fib-direct.elf -direct
 
 ./cub run examples/modules/app/main.cub
 ./cub build examples/modules/app/main.cub -o modapp.elf
@@ -32,15 +35,16 @@ wsl -d Ubuntu-24.04 -- bash -c `
   "cp /mnt/d/vibecode/compilerbook/code/fib.elf /tmp/fib && chmod +x /tmp/fib && /tmp/fib"
 ```
 
-## 三条执行路径
+## 执行路径
 
 | 命令 | 执行方式 | 章节 |
 |---|---|---|
 | `cub run` | 树遍历解释器 | 第 2–4 章 |
 | `cub vm` | 模块加载 + 三地址 IR + 优化 + 栈式字节码虚拟机 | 第 6–11 章 |
-| `cub build` | 模块加载 + 三地址 IR + 优化 + x86-64 机器码 + ELF | 第 12–16 章 |
+| `cub build` | 模块加载 + 三地址 IR + 优化 + 栈式 x86-64 后端 + ELF | 第 12–15 章 |
+| `cub regbuild` | 模块加载 + 三地址 IR + 优化 + 寄存器分配 + 汇编文本/直接内存 + ELF | 第 16 章 |
 
-三条路径共享同一个前端：词法分析、语法分析、模块加载、名字解析与类型检查。字节码和机器码后端共享同一份优化后的三地址 IR。
+所有路径共享同一个前端：词法分析、语法分析、模块加载、名字解析与类型检查。字节码、栈式机器码和寄存器分配后端都消费同一份优化后的三地址 IR。
 
 ## 示例
 
@@ -53,9 +57,10 @@ wsl -d Ubuntu-24.04 -- bash -c `
 - `null.cub`：空指针；
 - `stress.cub`：多参数、`int64` 边界、嵌套循环；
 - `optimize.cub`：常量折叠、分支化简和死代码删除；
+- `spill.cub`：8 个同时活跃的参数，触发寄存器溢出；
 - `modules/app/main.cub`：多文件目录模块、`import`、`pub` 与跨模块访问。
 
-所有示例都应在解释器、虚拟机和原生 ELF 三种方式下输出一致。Windows + WSL 下可以运行对拍脚本：
+所有示例都应在解释器、虚拟机、栈式 ELF 和寄存器分配 ELF 下输出一致。Windows + WSL 下可以运行对拍脚本：
 
 ```powershell
 cd code

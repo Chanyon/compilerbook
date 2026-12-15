@@ -1,0 +1,18 @@
+var a: int = 1;
+var b: int = 2;
+var c: int = 3;
+var d: int = 4;
+var e: int = 5;
+var f: int = 6;
+var g: int = 7;
+var h: int = 8;
+
+func sum8(p1: int, p2: int, p3: int, p4: int, p5: int, p6: int, p7: int, p8: int): int {
+    return p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8;
+}
+
+func main(): int {
+    print_int(sum8(a, b, c, d, e, f, g, h));
+    println();
+    return 0;
+}

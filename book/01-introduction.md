@@ -205,7 +205,9 @@ cub run   program.cub        # 树遍历解释器
 cub ir    program.cub        # 打印优化前后的三地址 IR
 cub vm    program.cub        # IR → 优化 → 字节码 → 虚拟机
 cub bc    program.cub        # 打印优化后的字节码
-cub build program.cub -o app # IR → 优化 → x86-64 → ELF
+cub build program.cub -o app # IR → 优化 → x86-64 → ELF（栈式后端）
+cub asm   program.cub        # 寄存器分配后的汇编文本
+cub regbuild program.cub -o app-reg # IR → 寄存器分配 → 汇编 → ELF
 ./app
 ```
 

@@ -10,7 +10,8 @@
 4. 把优化后的 IR 编译成**栈式字节码**，写一台**虚拟机**；
 5. 学习 **x86-64 汇编与指令编码**；
 6. 把 IR 翻译成**真正的机器指令**；
-7. 手工构造 **ELF 可执行文件**，让程序脱离解释器直接在 Linux 上运行。
+7. 用活跃性分析、干扰图和图着色实现**寄存器分配**，生成汇编文本并汇编成机器码；
+8. 手工构造 **ELF 可执行文件**，让程序脱离解释器直接在 Linux 上运行。
 
 全书使用 **Go** 作为实现语言。目标平台是 **Linux x86-64**；在 Windows 上可以通过 WSL 运行生成的可执行文件。
 
@@ -43,7 +44,8 @@
 13. [x64 指令编码](13-x64-encoding.md)
 14. [从虚拟机到真实机器](14-vm-to-real-machine.md)
 15. [二进制可执行文件](15-elf-executables.md)
-16. [指针与内存](16-pointers-and-memory.md)
+16. [寄存器分配与汇编代码生成](16-register-allocation.md)
+17. [指针与内存](17-pointers-and-memory.md)
 
 ### 附录
 
@@ -69,7 +71,9 @@ code/
   ir/          第二部分：三地址 IR、降级与优化
   bytecode/    第二部分：IR → 栈式字节码
   vm/          第二部分：虚拟机
-  x64/         第三部分：x64 汇编器、代码生成器、ELF 构造
+  regalloc/    第三部分：活跃性分析、干扰图、图着色寄存器分配
+  asmtext/     第三部分：汇编文本 → 机器码
+  x64/         第三部分：x64 汇编器、栈式与寄存器分配代码生成、ELF 构造
   cmd/cub/     命令行入口
   examples/    示例程序
 ```
@@ -89,6 +93,9 @@ go build -o cub ./cmd/cub
 ./cub vm  examples/fib.cub       # IR → 优化 → 字节码 → 虚拟机
 ./cub bc  examples/fib.cub       # 打印优化后的字节码
 ./cub build examples/fib.cub -o fib.elf
+./cub asm   examples/fib.cub              # 寄存器分配后的汇编文本
+./cub regbuild examples/fib.cub -o fib-reg.elf
+./cub regbuild examples/fib.cub -o fib-direct.elf -direct  # 直接写内存，跳过文本
 ./fib.elf                        # Linux / WSL 下运行
 
 ./cub run examples/modules/app/main.cub   # 多文件模块示例
@@ -132,7 +139,7 @@ func main(): int {
 }
 ```
 
-它刻意省略了字符串变量、数组类型、结构体、浮点数、闭包和垃圾回收。省略不是偷懒，而是为了让每一个阶段都能被完整理解。第 16 章会讨论如何在这些基础上继续扩展。
+它刻意省略了字符串变量、数组类型、结构体、浮点数、闭包和垃圾回收。省略不是偷懒，而是为了让每一个阶段都能被完整理解。第 17 章会讨论如何在这些基础上继续扩展。
 
 ---
 

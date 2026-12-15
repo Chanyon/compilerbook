@@ -45,7 +45,16 @@ func BuildELF(p *bytecode.Program) ([]byte, error) {
 	emitPrintInt(a)
 	emitAlloc(a)
 	emitFunctions(a, p)
+	return LinkELF(a, "_start")
+}
 
+// LinkELF lays out an assembler's code and data blocks as one static ELF
+// executable. entryLabel names the code label where the kernel should start.
+func LinkELF(a *Assembler, entryLabel string) ([]byte, error) {
+	entryOff, ok := a.labels[entryLabel]
+	if !ok {
+		return nil, fmt.Errorf("undefined entry label %q", entryLabel)
+	}
 	codeLen := len(a.Code())
 	dataOff := codeFile + alignUp(codeLen, 8)
 	codeBase := elfBase + codeFile
@@ -57,7 +66,7 @@ func BuildELF(p *bytecode.Program) ([]byte, error) {
 	data := a.Data()
 	total := dataOff + len(data)
 	file := make([]byte, total)
-	writeELFHeader(file, int64(total), codeBase)
+	writeELFHeader(file, int64(total), codeBase+int64(entryOff))
 	copy(file[codeFile:], code)
 	copy(file[dataOff:], data)
 	return file, nil

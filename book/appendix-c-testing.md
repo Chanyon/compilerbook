@@ -14,24 +14,27 @@ cd code
 go build -o cub.exe ./cmd/cub
 ```
 
-## C.2 三条执行路径
+## C.2 四条执行路径
 
 ```bash
-./cub run   examples/fib.cub
-./cub ir    examples/fib.cub
-./cub vm    examples/fib.cub
-./cub build examples/fib.cub -o fib.elf
-./cub run   examples/modules/app/main.cub
+./cub run      examples/fib.cub
+./cub ir       examples/fib.cub
+./cub vm       examples/fib.cub
+./cub build    examples/fib.cub -o fib.elf
+./cub asm      examples/fib.cub
+./cub regbuild examples/fib.cub -o fib-reg.elf
+./cub regbuild examples/fib.cub -o fib-direct.elf -direct
+./cub run      examples/modules/app/main.cub
 ```
 
-前两条直接在宿主上执行；第三条生成 Linux ELF。`cub ir` 用来观察优化前后的 IR，最后一条演示目录模块。在 Windows 上，用 WSL 运行：
+前两条直接在宿主上执行；`cub build` 生成栈式后端的 Linux ELF；`cub regbuild` 走寄存器分配 + 汇编文本 + ELF，加 `-direct` 则直接写入内存中的汇编器，跳过文本解析；`cub ir` 用来观察优化前后的 IR，最后一条演示目录模块。在 Windows 上，用 WSL 运行：
 
 ```bash
 wsl -d Ubuntu-24.04 -- bash -c \
   'cp /mnt/d/vibecode/compilerbook/code/fib.elf /tmp/fib && chmod +x /tmp/fib && /tmp/fib'
 ```
 
-三条路径的输出必须一致。这是最重要的回归测试。
+解释器、虚拟机、栈式 ELF 和寄存器分配 ELF 四条路径的输出必须一致。这是最重要的回归测试。
 
 ## C.3 示例程序
 
@@ -110,6 +113,16 @@ twice = 42
 ```
 
 入口文件位于 `examples/modules/app/main.cub`；加载器会自动读取同目录的 `helpers.cub` 以及被导入的 `mathx`、`greet` 模块。
+
+### C.3.7 spill.cub
+
+覆盖：8 个同时活跃的参数、寄存器溢出槽、callee-saved 寄存器保存与恢复。
+
+```text
+36
+```
+
+可以用 `./cub asm examples/spill.cub` 观察 `main` 如何把部分临时值放进溢出槽。
 
 ## C.4 观察字节码
 
